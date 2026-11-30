@@ -1,11 +1,11 @@
 package com.pluralsight.loops;
 
+import com.pluralsight.Person;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class Program {
-
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -18,68 +18,57 @@ public class Program {
         people.add(new Person("Zachary", "Westly", 31));
         people.add(new Person("Elisha", "Aslan", 14));
         people.add(new Person("Ian", "Auston", 16));
-        people.add(new Person("Zephaniah", "Hughes", 9));
-        people.add(new Person("Ezra", "Aiden", 17));
-        people.add(new Person("Sarah", "Johnson", 25));
-        people.add(new Person("Michael", "Smith", 42));
-        people.add(new Person("Emily", "Brown", 35));
-        people.add(new Person("David", "Wilson", 22));
+        people.add(new Person("Zebaniah", "Hughes", 9));
+        people.add(new Person("Emily", "Johnson", 25));
+        people.add(new Person("Michael", "Smith", 45));
+        people.add(new Person("Sarah", "Brown", 37));
+        people.add(new Person("David", "Wilson", 52));
+        people.add(new Person("Maria", "Garcia", 28));
 
         // Search for a person
         System.out.print("Enter a first or last name to search: ");
         String searchName = scanner.nextLine();
 
-        System.out.println("\nSearch Results:");
+        System.out.println("\nSearch results:");
 
-        // Traditional for loop to search
-        boolean found = false;
-
-        for (int i = 0; i < people.size(); i++) {
-
-            Person person = people.get(i);
-
+        for (Person person : people) {
             if (person.getFirstName().equalsIgnoreCase(searchName)
                     || person.getLastName().equalsIgnoreCase(searchName)) {
-
                 System.out.println(person);
-                found = true;
             }
-        }
-
-        if (!found) {
-            System.out.println("No matching person found.");
         }
 
         // Calculate average age
         int totalAge = 0;
 
-        for (int i = 0; i < people.size(); i++) {
-            totalAge += people.get(i).getAge();
+        for (Person person : people) {
+            totalAge += person.getAge();
         }
 
         double averageAge = (double) totalAge / people.size();
+        System.out.println("\nAverage age: " + averageAge);
 
-        System.out.println("\nAverage Age: " + averageAge);
-
-        // Find oldest and youngest
+        // Find oldest person
         Person oldest = people.get(0);
-        Person youngest = people.get(0);
 
-        for (int i = 0; i < people.size(); i++) {
-
-            Person person = people.get(i);
-
+        for (Person person : people) {
             if (person.getAge() > oldest.getAge()) {
                 oldest = person;
             }
+        }
 
+        System.out.println("Oldest person: " + oldest);
+
+        // Find youngest person
+        Person youngest = people.get(0);
+
+        for (Person person : people) {
             if (person.getAge() < youngest.getAge()) {
                 youngest = person;
             }
         }
 
-        System.out.println("Oldest Person: " + oldest);
-        System.out.println("Youngest Person: " + youngest);
+        System.out.println("Youngest person: " + youngest);
 
         scanner.close();
     }

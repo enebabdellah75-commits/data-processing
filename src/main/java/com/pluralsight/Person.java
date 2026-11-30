@@ -1,4 +1,4 @@
-package com.pluralsight.loops;
+package com.pluralsight;
 
 public class Person {
     private String firstName;
@@ -25,6 +25,6 @@ public class Person {
 
     @Override
     public String toString() {
-        return firstName + " " + lastName + " - Age: " + age;
+        return firstName + " " + lastName + " (" + age + ")";
     }
 }
